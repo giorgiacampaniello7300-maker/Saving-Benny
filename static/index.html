@@ -13,6 +13,14 @@
         <h2>The chase begins!</h2>
     </header>
     <main>
+        <section id="age-check">
+            <h2>Age check</h2>
+            <p>You must be at least 12 years old to play.</p>
+            <label for="age">Enter your age:</label>
+            <input type="number" id="age">
+            <button type="button" id="check-age">Confirm</button>
+            <p id="age-message"></p>
+        </section>
         <section id="start">
             <p>Oh no! Benny has run away chasing a squirrel! It's time to find her and bring her home safe.</p>
             <button type="button" id="new-game">New game</button>
@@ -40,7 +48,9 @@
                     <li id="flashlight">Flashlight: not collected</li>
                 </ul>
             </div>
-            <div id="game-area"></div>
+            <div id="game-area">
+                <button type="button" id="collect-collar">Collect collar</button>
+            </div>
             <button type="button" id="save-exit">Save &amp; Exit</button>
         </section>
         <section id="game-over">

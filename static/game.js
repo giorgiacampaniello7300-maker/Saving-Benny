@@ -13,7 +13,14 @@ const victoryMenu = document.querySelector("#victory-menu");
 const tryAgain = document.querySelector("#try-again");
 const playAgain = document.querySelector("#play-again");
 const saveExit = document.querySelector("#save-exit");
+const collectCollar = document.querySelector("#collect-collar");
+const collar = document.querySelector("#collar");
+const ageCheck = document.querySelector("#age-check");
+const age = document.querySelector("#age");
+const checkAge = document.querySelector("#check-age");
+const ageMessage = document.querySelector("#age-message");
 
+start.style.display = "none";
 instructions.style.display = "none";
 game.style.display = "none";
 gameOver.style.display = "none";
@@ -57,4 +64,13 @@ playAgain.addEventListener("click", function() {
 saveExit.addEventListener("click", function() {
     game.style.display = "none";
     start.style.display = "block";
+});
+
+checkAge.addEventListener("click", function() {
+    if (Number(age.value) >= 12) {
+        ageCheck.style.display = "none";
+        start.style.display = "block";
+    } else {
+        ageMessage.innerText = "You must be at least 12 years old to play.";
+    }
 });
