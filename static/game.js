@@ -25,6 +25,7 @@ instructions.style.display = "none";
 game.style.display = "none";
 gameOver.style.display = "none";
 victory.style.display = "none";
+ageMessage.style.display = "none";
 
 howToPlay.addEventListener("click", function() {
     start.style.display = "none";
@@ -72,5 +73,6 @@ checkAge.addEventListener("click", function() {
         start.style.display = "block";
     } else {
         ageMessage.innerText = "You must be at least 12 years old to play.";
+        ageMessage.style.display = "block";
     }
 });

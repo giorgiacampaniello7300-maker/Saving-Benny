@@ -14,7 +14,7 @@ body {
     background-position: center;
     background-repeat: no-repeat;
     min-height: 100vh;
-    backdrop-filter: blur(3px);
+    backdrop-filter: blur(4px);
 }
 
 h1 {
@@ -102,7 +102,9 @@ header h2 {
     padding: 8px 15px;
 }
 
-#age-message {
-    background-color: transparent;
+#age-check #age-message {
+    background-color: #fff0c2;
     color: red;
+    text-shadow: none;
+    padding: 8px 15px;
 }
