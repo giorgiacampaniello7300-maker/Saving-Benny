@@ -5,10 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Saving Benny</title>
     <link rel="stylesheet" href="/static/style.css">
+    <script src="/static/menu.js" defer></script>
     <script src="/static/game.js" defer></script>
+    <script src="/static/characters.js" defer></script>
 </head>
 <body>
-    <header>
+    <header id="menu-header">
         <h1>Saving Benny</h1>
         <h2>The chase begins!</h2>
     </header>
@@ -22,7 +24,7 @@
             <p id="age-message"></p>
         </section>
         <section id="start">
-            <p>Oh no! Benny has run away chasing a squirrel! It's time to find her and bring her home safe.</p>
+            <p>Oh no! Benny has run away chasing a squirrel! It's time to find him and bring him home safe.</p>
             <button type="button" id="new-game">New game</button>
             <button type="button" id="continue-game">Continue</button>
             <button type="button" id="how-to-play">How to play</button>
@@ -38,19 +40,24 @@
             <button type="button" id="back-button">Back to Menu</button>
         </section>
         <section id="game">
-            <h2>Find Benny!</h2>
-            <p>Lives: <span id="lives">3</span></p>
-            <div id="inventory">
-                <h3>Inventory</h3>
-                <ul>
-                    <li id="collar">Collar: not collected</li>
-                    <li id="flashlight">Flashlight: not collected</li>
-                </ul>
+            <div id="game-info">
+                <p id="lives">&hearts; &hearts; &hearts;</p>
+                <div id="inventory">
+                    <h3>Inventory</h3>
+                    <ul>
+                        <li id="leash">Leash: not collected</li>
+                        <li id="flashlight">Flashlight: not collected</li>
+                    </ul>
+                </div>
+                <button type="button" id="save-exit">Save &amp; Exit</button>
             </div>
             <div id="game-area">
-                <button type="button" id="collect-collar">Collect collar</button>
+                <p id="story-message"></p>
+                <img src="/static/images/owner-stand.png" id="owner" alt="Owner">
+                <img src="/static/images/benny-stand.png" id="benny" alt="Benny">
+                <img src="/static/images/squirrel-sit.png" id="squirrel" alt="Squirrel">
+                <img src="/static/images/leash.png" id="collect-leash" alt="Leash">
             </div>
-            <button type="button" id="save-exit">Save &amp; Exit</button>
         </section>
         <section id="game-over">
             <h2>Game over!</h2>
