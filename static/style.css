@@ -221,3 +221,26 @@ header h2 {
     bottom: 18%;
     display: none;
 }
+
+#game #river-choice, #game #cave-choice {
+    position: absolute;
+    display: none;
+    right: 10px;
+    margin: 0;
+}
+
+#game #river-choice {
+    top: 30%;
+}
+
+#game #cave-choice {
+    top: 65%;
+}
+
+#collect-flashlight {
+    position: absolute;
+    width: 90px;
+    left: 65%;
+    bottom: 18%;
+    display: none;
+}

@@ -14,9 +14,11 @@ let bennyBottom = 10;
 let bennyFrame = 0;
 let bennyInterval;
 let ownerPosition = 10;
+let ownerBottom = 10;
 let ownerFrame = 0;
 let ownerInterval;
 let ownerDirection = "right";
+let riverInterval;
 
 
 function moveSquirrel () {
@@ -75,6 +77,25 @@ newGame.addEventListener("click", function() {
     }, 800);
 });
 
+function sweepOwner () {
+    if (ownerBottom < 45) {
+        ownerBottom = ownerBottom + 5;
+    } else {
+        owner.src = "/static/images/owner-swept.png";
+        owner.style.width = "350px";
+        owner.style.transform = "scaleX(1)";
+        ownerPosition = ownerPosition + 3;
+    }
+
+    owner.style.left = ownerPosition + "%";
+    owner.style.bottom = ownerBottom + "%";
+
+    if(ownerPosition >= 100) {
+        clearInterval(riverInterval);
+        owner.style.display = "none";
+    }
+}
+
 function animateOwner () {
     if (ownerDirection === "right" && ownerPosition < 85) {
         ownerPosition = ownerPosition + 1.5;
@@ -82,36 +103,101 @@ function animateOwner () {
     if (ownerDirection === "left" && ownerPosition > 0) {
         ownerPosition = ownerPosition - 1.5;
     }
+
+    if (ownerDirection === "up" && ownerBottom < 65) {
+        ownerBottom = ownerBottom + 1.5;
+    }
+    if (ownerDirection === "down" && ownerBottom > 5) {
+        ownerBottom = ownerBottom - 1.5;
+    }
     owner.style.left = ownerPosition + "%";
+    owner.style.bottom = ownerBottom + "%";
 
     ownerFrame = ownerFrame + 1;
     if(ownerFrame === 4) {
         ownerFrame = 0;
     }
     owner.src = "/static/images/owner-run-" + ownerFrame + ".png";
+    if(ownerPosition >= 85 && currentScene === 1 && bennyPosition >= 100 && squirrelPosition >= 100) {
+        clearInterval(ownerInterval);
+        ownerInterval = undefined;
+        owner.src = "/static/images/owner-stand.png";
+        showSecondPark();
 
+        } 
+
+    if(ownerPosition >= 85 && currentScene === 2 && hasLeash === false) {
+        clearInterval(ownerInterval);
+        ownerInterval = undefined;
+        owner.src = "/static/images/owner-stand.png";
+        storyMessage.innerText = "You need to collect Benny's leash before continuing."
+    }
+
+    if (ownerPosition >= 85 && currentScene === 2 && hasLeash === true) {
+        clearInterval(ownerInterval);
+        ownerInterval = undefined;
+        owner.src = "/static/images/owner-stand.png";
+        showRiverCave();
+    }
+
+    if (ownerPosition >= 85 && currentScene === 3 && ownerBottom >= 45) {
+        clearInterval(ownerInterval);
+        ownerInterval = undefined;
+        owner.src = "/static/images/owner-stand.png";
+        chooseRiver();
+    }
+    if (ownerPosition >= 85 && currentScene === 3 && ownerBottom < 45) {
+        clearInterval(ownerInterval);
+        ownerInterval = undefined;
+        owner.src = "/static/images/owner-stand.png";
+        showCave();
+    }
+    if(ownerPosition >= 85 && currentScene === 5 && hasFlashlight === false)  {
+        clearInterval(ownerInterval);
+        ownerInterval = undefined;
+        owner.src = "/static/images/owner-stand.png";
+        storyMessage.innerText = "It's too dark to continue. You need a flashlight!";
+    }
+    if (ownerPosition >= 85 && currentScene === 5 && hasFlashlight === true) {
+        clearInterval(ownerInterval);
+        ownerInterval = undefined;
+        owner.src = "/static/images/owner-stand.png";
+        showCavemen();
+    }
 }
 
 document.addEventListener("keydown", function(evt) {
-    if(game.style.display === "block") {
+    if(game.style.display === "block" && currentScene !== 4) {
         if(evt.key === "ArrowRight" &&  ownerPosition < 85) {
             ownerDirection = "right";
             owner.style.transform = "scaleX(1)";
             if (!ownerInterval) {
                 ownerInterval = setInterval(animateOwner, 150);
             } 
-        } if (evt.key === "ArrowLeft" && ownerPosition > 0) {
+        } 
+        if (evt.key === "ArrowLeft" && ownerPosition > 0) {
             ownerDirection  = "left";
             owner.style.transform = "scaleX(-1)";
             if (!ownerInterval) {
                 ownerInterval = setInterval(animateOwner, 150);
             }
         }
-    }
-});
+        if (evt.key === "ArrowUp" && ownerBottom < 65) {
+            ownerDirection  = "up";
+            if (!ownerInterval) {
+                ownerInterval = setInterval(animateOwner, 150);
+            }
+        }
+        if (evt.key === "ArrowDown" && ownerBottom > 5) {
+            ownerDirection  = "down";
+            if (!ownerInterval) {
+                ownerInterval = setInterval(animateOwner, 150);
+            }
+        }
+    }});
 
 document.addEventListener("keyup", function(evt) {
-    if(evt.key === "ArrowRight" || evt.key === "ArrowLeft") {
+    if(evt.key === "ArrowRight" || evt.key === "ArrowLeft" || evt.key === "ArrowUp" || evt.key === "ArrowDown") {
         clearInterval(ownerInterval);
         ownerInterval = undefined;
         owner.src = "/static/images/owner-stand.png";
