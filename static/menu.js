@@ -9,6 +9,7 @@ const menuHeader = document.querySelector("#menu-header")
 const gameOver = document.querySelector("#game-over");
 const victory = document.querySelector("#victory");
 const newGame = document.querySelector("#new-game");
+const continueGame = document.querySelector("#continue-game");
 const defeatMenu = document.querySelector("#defeat-menu");
 const victoryMenu = document.querySelector("#victory-menu");
 const tryAgain = document.querySelector("#try-again");
@@ -36,11 +37,24 @@ backButton.addEventListener("click", function() {
     start.style.display = "block";
 });
 
-newGame.addEventListener("click", function() {
+newGame.addEventListener("click", async function() {
     start.style.display = "none";
     menuHeader.style.display = "none";
     game.style.display = "block";
+    if (await resetGame()) {
+        startChase();
+    }
 });
+
+continueGame.addEventListener("click", async function() {
+    if (await restoreGame()) {
+        start.style.display = "none";
+        menuHeader.style.display = "none";
+        game.style.display = "block";
+    } else {
+        alert ("No saved game available.");
+    }
+})
 
 defeatMenu.addEventListener("click", function() {
     gameOver.style.display = "none";
@@ -52,17 +66,29 @@ victoryMenu.addEventListener("click", function() {
     start.style.display = "block";
 });
 
-tryAgain.addEventListener("click", function() {
+tryAgain.addEventListener("click", async function() {
     gameOver.style.display = "none";
     game.style.display = "block";
+    if (await resetGame()) {
+        startChase();
+    }
 });
 
-playAgain.addEventListener("click", function() {
+
+playAgain.addEventListener("click", async function() {
     victory.style.display = "none";
     game.style.display = "block";
+    if (await resetGame()) {
+        startChase();
+    }
 });
 
-saveExit.addEventListener("click", function() {
+saveExit.addEventListener("click", async function() {
+    stopAnimations();
+    if(!await saveGame()) {
+        storyMessage.innerText = "Unable to save the game. Please try again.";
+        return;
+    }
     game.style.display = "none";
     menuHeader.style.display = "block";
     start.style.display = "block";

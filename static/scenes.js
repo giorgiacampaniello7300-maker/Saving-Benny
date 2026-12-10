@@ -38,7 +38,7 @@ function chooseRiver() {
     showRiver();
     riverInterval = setInterval(sweepOwner, 130);
 
-    setTimeout(function() {
+    riverTimeout = setTimeout(function() {
         clearInterval(riverInterval);
         owner.style.display = "block";
         owner.src = "/static/images/owner-stand.png";
@@ -112,7 +112,7 @@ function showShortcut() {
     benny.style.display = "block";
     storyMessage.innerText = "You found a shortcut, Benny must be nearby!";
 
-    setTimeout(function() {
+    shortcutTimeout = setTimeout(function() {
         if(currentScene === 8) {
             storyMessage.innerText = "There's Benny! Move closer and click on him to attach his leash.";
         }
@@ -125,7 +125,7 @@ function showForestHole() {
     ownerPosition = 15;
     ownerBottom = 30;
     owner.style.left = ownerPosition + "%";
-    owner.style.backgroundImage = ownerBottom + "%";
+    owner.style.bottom = ownerBottom + "%";
 
     bennyPosition = ownerPosition - 8;
     bennyBottom = ownerBottom;
@@ -143,7 +143,7 @@ function chooseHole() {
 
     storyMessage.innerText = "Oh no! You fell into a hole! Unfortunately, you lost all your remaining lives. GAME OVER.";
 
-    setTimeout(function() {
+    holeTimeout = setTimeout(function() {
         while(lives > 0) {
             loseLife();
         }

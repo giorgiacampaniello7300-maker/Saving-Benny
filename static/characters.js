@@ -23,6 +23,10 @@ let riverInterval;
 let cavemenPosition = -30;
 let cavemenFrame = 0;
 let cavemenInterval;
+let chaseTimeout;
+let riverTimeout;
+let shortcutTimeout;
+let holeTimeout;
 
 
 function moveSquirrel () {
@@ -69,17 +73,17 @@ function moveBenny () {
     }
 }
 
-newGame.addEventListener("click", function() {
+function startChase() {
     storyMessage.innerText = "Oh no! Benny is chasing a squirrel!";
     storyMessage.style.display = "block";
     squirrel.src = "/static/images/squirrel-run-0.png";
     squirrelInterval = setInterval(moveSquirrel, 130);
 
-    setTimeout(function() {
+    chaseTimeout = setTimeout(function() {
         benny.src = "/static/images/benny-run-0.png";
         bennyInterval = setInterval(moveBenny, 130);
     }, 800);
-});
+};
 
 function moveCavemen() {
     cavemenPosition = cavemenPosition + 1.5;
