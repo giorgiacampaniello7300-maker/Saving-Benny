@@ -1,6 +1,7 @@
 "use strict";
 
 let currentScene = 1;
+const caveDark = document.querySelector("#cave-dark");
 
 function showSecondPark() {
     currentScene = 2;
@@ -56,6 +57,13 @@ function chooseRiver() {
 function showCave() {
     currentScene = 5;
     game.style.backgroundImage = "url('/static/images/cave.png')";
+
+    if (hasFlashlight === false) {
+        caveDark.style.opacity = "1";
+    } else {
+        caveDark.style.opacity = "0";
+}
+
     ownerPosition = 10;
     ownerBottom = 19;
     owner.style.left = ownerPosition + "%";
@@ -66,6 +74,8 @@ function showCave() {
 
 function showCavemen() {
     currentScene = 6;
+    game.style.backgroundImage = "url('/static/images/cave.png')";
+    caveDark.style.opacity = "0";
     ownerPosition = 10;
     ownerBottom = 19; 
     owner.style.left = ownerPosition + "%";
@@ -114,7 +124,7 @@ function showShortcut() {
 
     shortcutTimeout = setTimeout(function() {
         if(currentScene === 8) {
-            storyMessage.innerText = "There's Benny! Move closer and click on him to attach his leash.";
+            storyMessage.innerText = "There's Benny! Move closer and click on him so he can follow you home.";
         }
     }, 3000)
 }

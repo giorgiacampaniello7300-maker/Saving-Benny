@@ -140,11 +140,20 @@ function animateOwner () {
     owner.style.bottom = ownerBottom + "%";
 
      if(hasBenny === true) {
-        bennyPosition = ownerPosition - 8;
+        if(ownerDirection === "right") {
+            bennyPosition = ownerPosition - 8;
+            benny.style.transform = "scaleX(1)";
+        }
+        
+        if(ownerDirection === "left") {
+            bennyPosition = ownerPosition + 8;
+            benny.style.transform = "scaleX(-1)";
+        }
+        
         bennyBottom = ownerBottom;
         benny.style.left = bennyPosition + "%";
         benny.style.bottom = bennyBottom + "%";
-    }
+     }
 
     ownerFrame = ownerFrame + 1;
     if(ownerFrame === 4) {
