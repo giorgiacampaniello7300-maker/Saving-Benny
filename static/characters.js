@@ -4,6 +4,7 @@ const owner = document.querySelector("#owner");
 const benny = document.querySelector("#benny");
 const squirrel = document.querySelector("#squirrel");
 const storyMessage = document.querySelector("#story-message");
+const cavemen = document.querySelector("#cavemen");
 
 let squirrelPosition = 50;
 let squirrelBottom = 10;
@@ -19,6 +20,9 @@ let ownerFrame = 0;
 let ownerInterval;
 let ownerDirection = "right";
 let riverInterval;
+let cavemenPosition = -30;
+let cavemenFrame = 0;
+let cavemenInterval;
 
 
 function moveSquirrel () {
@@ -77,6 +81,24 @@ newGame.addEventListener("click", function() {
     }, 800);
 });
 
+function moveCavemen() {
+    cavemenPosition = cavemenPosition + 1.5;
+    cavemen.style.left = cavemenPosition + "%";
+
+    cavemenFrame = cavemenFrame + 1;
+    
+    if(cavemenFrame === 4) {
+        cavemenFrame = 0;
+    }
+
+    cavemen.src = "/static/images/cavemen-run-" + cavemenFrame + ".png";
+
+    if(cavemenPosition >= 100) {
+        clearInterval(cavemenInterval);
+        cavemen.style.display = "none";
+    }
+}
+
 function sweepOwner () {
     if (ownerBottom < 45) {
         ownerBottom = ownerBottom + 5;
@@ -113,11 +135,22 @@ function animateOwner () {
     owner.style.left = ownerPosition + "%";
     owner.style.bottom = ownerBottom + "%";
 
+     if(hasBenny === true) {
+        bennyPosition = ownerPosition - 8;
+        bennyBottom = ownerBottom;
+        benny.style.left = bennyPosition + "%";
+        benny.style.bottom = bennyBottom + "%";
+    }
+
     ownerFrame = ownerFrame + 1;
     if(ownerFrame === 4) {
         ownerFrame = 0;
     }
     owner.src = "/static/images/owner-run-" + ownerFrame + ".png";
+
+    if(hasBenny === true) {
+        benny.src = "/static/images/benny-run-" + ownerFrame + ".png";
+    }
     if(ownerPosition >= 85 && currentScene === 1 && bennyPosition >= 100 && squirrelPosition >= 100) {
         clearInterval(ownerInterval);
         ownerInterval = undefined;
@@ -164,10 +197,68 @@ function animateOwner () {
         owner.src = "/static/images/owner-stand.png";
         showCavemen();
     }
+    if(ownerPosition >= 85 && currentScene === 6 && cavemenPosition >= 100) {
+        clearInterval(ownerInterval);
+        ownerInterval = undefined;
+        owner.src = "/static/images/owner-stand.png";
+        showCaveShortcut();
+    }
+    if(ownerPosition >= 85 && currentScene === 7 && ownerBottom >= 45) {
+        clearInterval(ownerInterval);
+        ownerInterval = undefined;
+        owner.src = "/static/images/owner-stand.png";
+        chooseCavemen();
+    }
+    if(ownerPosition >= 85 && currentScene === 7 && ownerBottom < 45) {
+        clearInterval(ownerInterval);
+        ownerInterval = undefined;
+        owner.src = "/static/images/owner-stand.png";
+        showShortcut();
+    }
+    if(ownerPosition >= 85 && currentScene === 8 && hasBenny === false) {
+        clearInterval(ownerInterval);
+        ownerInterval = undefined;
+        owner.src = "/static/images/owner-stand.png";
+        storyMessage.innerText = "You can't leave without Benny!";
+    }
+    if(ownerPosition >= 85 && currentScene === 8 && hasBenny === true) {
+        clearInterval(ownerInterval);
+        ownerInterval = undefined;
+        owner.src = "/static/images/owner-stand.png";
+        benny.src = "/static/images/benny-stand.png";
+        showForestHole();
+    }
+    if(ownerPosition >= 85 && currentScene === 9 && ownerBottom >= 45) {
+        clearInterval(ownerInterval);
+        ownerInterval = undefined;
+        owner.src = "/static/images/owner-stand.png";
+        benny.src = "/static/images/benny-stand.png";
+        chooseHole();
+    }
+    if(ownerPosition >= 85 && currentScene === 9 && ownerBottom < 45) {
+        clearInterval(ownerInterval);
+        ownerInterval = undefined;
+        owner.src = "/static/images/owner-stand.png";
+        benny.src = "/static/images/benny-stand.png";
+        showForest();
+    }
+    if(ownerPosition >= 85 && currentScene === 11) {
+        clearInterval(ownerInterval);
+        ownerInterval = undefined;
+        owner.src =  "/static/images/owner-stand.png";
+        benny.src = "/static/images/benny-stand.png";
+
+        if(hasBottle === true && hasCan === true) {
+            game.style.display = "none";
+            victory.style.display = "block";
+        } else {
+            storyMessage.innerText = "Remember to collect all the litter before going home!";
+        }
+    }
 }
 
 document.addEventListener("keydown", function(evt) {
-    if(game.style.display === "block" && currentScene !== 4) {
+    if(game.style.display === "block" && currentScene !== 4 && currentScene !== 10) {
         if(evt.key === "ArrowRight" &&  ownerPosition < 85) {
             ownerDirection = "right";
             owner.style.transform = "scaleX(1)";
@@ -201,6 +292,9 @@ document.addEventListener("keyup", function(evt) {
         clearInterval(ownerInterval);
         ownerInterval = undefined;
         owner.src = "/static/images/owner-stand.png";
+        if(hasBenny === true) {
+            benny.src = "/static/images/benny-stand.png";
+        }
     }
 
 })

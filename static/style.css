@@ -244,3 +244,29 @@ header h2 {
     bottom: 18%;
     display: none;
 }
+
+#cavemen {
+    position: absolute;
+    width: 800px;
+    left: 0;
+    bottom: 19%;
+    display: none;
+}
+
+#collect-bottle {
+    position: absolute;
+    width: 90px;
+    left: 40%;
+    bottom: 20%;
+    display: none;
+    cursor: pointer;
+}
+
+#collect-can {
+    position: absolute;
+    width: 75px;
+    left: 70%;
+    bottom: 23%;
+    display: none;
+    cursor: pointer;
+}

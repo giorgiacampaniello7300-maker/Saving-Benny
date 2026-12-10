@@ -71,4 +71,100 @@ function showCavemen() {
     owner.style.left = ownerPosition + "%";
     owner.style.bottom = ownerBottom + "%";
     storyMessage.innerText = "Oh no! There are cavemen inside the cave!";
+    cavemenPosition = -30;
+    cavemenFrame = 0;
+    cavemen.style.left = cavemenPosition + "%";
+    cavemen.style.display = "block";
+    cavemenInterval = setInterval(moveCavemen, 150);
+}
+
+function showCaveShortcut() {
+    currentScene = 7;
+    game.style.backgroundImage = "url('/static/images/cave-shortcut.png')";
+    ownerPosition = 10;
+    ownerBottom = 40;
+    owner.style.left = ownerPosition + "%";
+    owner.style.bottom = ownerBottom + "%";
+    storyMessage.innerText = "Follow the cavemen or take the shortcut to find Benny.";
+}
+
+function chooseCavemen() {
+    loseLife();
+
+    if(lives > 0) {
+        showCaveShortcut();
+        storyMessage.innerText = "The cavemen cought you! You lost a life. Try another path.";
+    }
+}
+
+function showShortcut() {
+    currentScene = 8;
+    game.style.backgroundImage = "url('/static/images/shortcut.png')";
+    ownerPosition = 10;
+    ownerBottom = 19;
+    owner.style.left = ownerPosition + "%";
+    owner.style.bottom = ownerBottom + "%";
+    bennyPosition = 75;
+    bennyBottom = 40;
+    benny.style.left = bennyPosition + "%";
+    benny.style.bottom = bennyBottom + "%";
+    benny.src = "/static/images/benny-stand.png";
+    benny.style.display = "block";
+    storyMessage.innerText = "You found a shortcut, Benny must be nearby!";
+
+    setTimeout(function() {
+        if(currentScene === 8) {
+            storyMessage.innerText = "There's Benny! Move closer and click on him to attach his leash.";
+        }
+    }, 3000)
+}
+
+function showForestHole() {
+    currentScene = 9;
+    game.style.backgroundImage = "url('/static/images/forest-hole.png')";
+    ownerPosition = 15;
+    ownerBottom = 30;
+    owner.style.left = ownerPosition + "%";
+    owner.style.backgroundImage = ownerBottom + "%";
+
+    bennyPosition = ownerPosition - 8;
+    bennyBottom = ownerBottom;
+    benny.style.left = bennyPosition + "%";
+    benny.style.bottom = bennyBottom + "%";
+
+    storyMessage.innerText = "You made it out of the cave! Which path will lead you home?";
+}
+
+function chooseHole() {
+    currentScene = 10;
+    game.style.backgroundImage = "url('/static/images/hole.png')";
+    owner.style.display = "none";
+    benny.style.display = "none";
+
+    storyMessage.innerText = "Oh no! You fell into a hole! Unfortunately, you lost all your remaining lives. GAME OVER.";
+
+    setTimeout(function() {
+        while(lives > 0) {
+            loseLife();
+        }
+    }, 7000);
+}
+
+function showForest() {
+    currentScene = 11;
+    game.style.backgroundImage = "url('/static/images/forest.png')",
+    ownerPosition = 15;
+    ownerBottom = 23;
+    owner.style.left = ownerPosition + "%";
+    owner.style.bottom = ownerBottom + "%";
+
+    bennyPosition = ownerPosition - 8;
+    bennyBottom = ownerBottom;
+    benny.style.left = bennyPosition + "%";
+    benny.style.bottom = bennyBottom + "%";
+
+    collectBottle.style.display = "block";
+    collectCan.style.display = "block";
+
+    storyMessage.innerText = "Almost home! Let's pick up the litter before leaving the forest!";
 }
