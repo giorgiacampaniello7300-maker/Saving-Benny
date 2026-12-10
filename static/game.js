@@ -116,6 +116,7 @@ async function resetGame () {
     currentScene = data.currentScene;
 
     game.style.backgroundImage = "url('/static/images/park.png')";
+    caveDark.style.opacity = "0";
 
     ownerPosition = 10;
     ownerBottom = 10;
@@ -162,6 +163,7 @@ async function restoreGame() {
     }
 
     stopAnimations();
+    caveDark.style.opacity = "0";
 
     currentScene = data.currentScene;
     lives = data.lives;
@@ -215,7 +217,6 @@ async function restoreGame() {
     } else if (currentScene === 5) {
         showCave();
     } else if (currentScene === 6) {
-        game.style.backgroundImage = "url('/static/images/cave.png')";
         showCavemen();
     } else if (currentScene === 7) {
         showCaveShortcut();
@@ -312,6 +313,7 @@ collectLeash.addEventListener("click", function() {
 collectFlashlight.addEventListener("click", function() {
     if(ownerPosition >= 50 && ownerPosition <= 70) {
         hasFlashlight = true;
+        caveDark.style.opacity = "0";
         flashlight.innerText = "Flashlight: collected";
         collectFlashlight.style.display = "none",
         storyMessage.innerText = "You found a flashlight! Keep exploring the cave.";
@@ -324,7 +326,7 @@ benny.addEventListener("click", function() {
     if(currentScene === 8) {
         if(ownerPosition >= 65 && ownerPosition <= 80 && hasLeash === true) {
             hasBenny = true;
-            storyMessage.innerText =  "You found Benny and attached his leash! Time to go home.";
+            storyMessage.innerText = "You found Benny! He's ready to follow you home.";
         } else {
             storyMessage.innerText = "Move closer to Benny.";
         }

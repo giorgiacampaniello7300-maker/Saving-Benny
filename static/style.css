@@ -142,11 +142,23 @@ header h2 {
     background-repeat: no-repeat;
 }
 
+#cave-dark {
+    position: absolute;
+    inset: 0;
+    background-image: url(images/cave-dark.png);
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    transition: opacity 1s;
+    pointer-events: none;
+}
+
 #game-info {
     display: flex;
     justify-content: space-between;
     align-items: center;
     padding: 10px 20px;
+    position: relative;
 }
 
 #game-info #save-exit {

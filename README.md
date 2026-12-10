@@ -8,7 +8,7 @@ This game is suitable for players aged 12 and above.
 
 ## Main features and functionality
 
-- Characters movement using arrow keys;
+- Character movement using arrow keys;
 - Animated characters and different game paths and obstacles;
 - Item collection and inventory;
 - Three-life system;
@@ -33,7 +33,7 @@ The game supports **Sustainable development goal 15** - Life on Land by promotin
 
 ### Play online
 
-The game is available at: ///
+The game is available at: https://saving-benny.onrender.com
 No installation is required, just open the link in your web browser. 
 
 ### Run locally
@@ -45,16 +45,14 @@ No installation is required, just open the link in your web browser.
 
 ## Team members and division of work
 
-- **Giorgia**: 
-- **Piyush**:
-- **Harekrishna**:
+- **Giorgia**: Project setup, HTML and CSS development, JavaScript game logic, character animations, game scenes, Flask backend, Save and Continue functionality, testing and deployment.
+- **Piyush**: Project documentation, HTML and CSS development, initial Flask setup, background graphics, assistance with character movement and animations, presentation and presenter notes.
+- **Harekrishna**: Game design research, HTML and CSS development, graphics integration, menu functionality, debugging, assistance with deployment, presentation and README.
 
 ## Additional information
 
 The game uses AI-generated graphics and the Boogaloo font. 
 
 ## Published application
-///
 
-
-
+https://saving-benny.onrender.com
