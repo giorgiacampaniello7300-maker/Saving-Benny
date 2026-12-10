@@ -1,0 +1,272 @@
+@font-face {
+    font-family: Boogaloo;
+    src: url("fonts/Boogaloo-Regular.ttf");
+}
+
+body {
+    margin: 0;
+    padding: 1px 15px;
+    background-color: #65432B;
+    text-align: center;
+    font-family: Boogaloo, sans-serif;
+    background-image: url(images/menu-background.png);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 100vh;
+    backdrop-filter: blur(3px);
+}
+
+h1 {
+    font-size: 4rem;
+    color: #fff0c2;
+    text-shadow: 3px 4px 3px #542b0d;
+}
+
+header h2 {
+    font-size: 2rem;
+    color: #ffb52e;
+    background-color: #65432B;
+    text-shadow: none;
+    padding: 8px 20px;
+    border-radius: 10px;
+    width: fit-content;
+    margin: 20px auto;
+}
+
+#start button, #age-check button, #instructions button, #game-over button, #victory button, #game button {
+    background-color: #65432B;
+    color: #f5e3b5;
+    font-family: Boogaloo, sans-serif;
+    font-size: 1.5rem;
+    padding: 10px 20px;
+    display: block;
+    width: 200px;
+    margin: 15px auto;
+    border-radius: 15px;
+    border: 2px solid #d8a449;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+#start p {
+    font-size: 1.5rem;
+    max-width: 600px;
+    margin: 20px auto;
+}
+
+#age {
+    font-family: Boogaloo, sans-serif;
+    font-size: 1.5rem;
+    width: 100px;
+    padding: 10px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+#instructions ul {
+    font-size: 1.5rem;
+    max-width: 500px;
+    margin: 20px auto;
+    text-align: left;
+}
+
+#age-check p, #age-check label {
+    font-size: 1.5rem;
+}
+
+#age-message {
+    color: red;
+}
+
+#age-check, #start, #instructions, #game-over, #victory, #game {
+    color: #fff0c2;
+    text-shadow: 2px 2px 4px #38200d;
+}
+
+#age-check h2, #age-check label {
+    background-color: #fff0c2;
+    color: #38200d;
+    text-shadow: none;
+    padding: 8px 15px;
+    border-radius: 10px;
+    width: fit-content;
+    margin: 15px auto;
+}
+
+#age-check p {
+    color: #38200d;
+    background-color: #fff0c2;
+    border-radius: 10px;
+    width: fit-content;
+    margin: 15px auto;
+    text-shadow: none;
+    padding: 8px 15px;
+}
+
+#age-check #age-message {
+    background-color: #fff0c2;
+    color: red;
+    text-shadow: none;
+    padding: 8px 15px;
+}
+
+#start button:hover, #age-check button:hover, #instructions button:hover, #game-over button:hover, #victory button:hover, #game button:hover {
+    background-color: #ffb52e;
+    color: #38200d;
+}
+
+#game-over h2, #victory h2 {
+    font-size: 3rem;
+}
+
+#game-over p, #victory p {
+    font-size: 1.5rem;
+}
+
+#inventory ul {
+    padding: 0;
+    list-style: none;
+    text-align: center;
+}
+
+#game {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    background-image: url(images/park.png);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+#game-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+}
+
+#game-info #save-exit {
+    margin: 0;
+}
+
+#game-info p, #inventory {
+    background-color: #65432B;
+    color: #fff0c2;
+    border: 2px solid #d8a449;
+    border-radius: 15px;
+    padding: 10px 20px;
+    text-shadow: none;
+    width: fit-content;
+}
+
+#game-info #lives {
+    color: #ff4545;
+    font-size: 2rem;
+}
+
+#inventory {
+    position: absolute;
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+}
+
+#owner {
+    width: 225px;
+    position: absolute;
+    bottom: 10%;
+    left: 10%;
+}
+
+#benny {
+    width: 140px;
+    position: absolute;
+    bottom: 10%;
+    left: 30%;
+}
+
+#squirrel {
+    width: 80px;
+    position: absolute;
+    bottom: 10%;
+    left: 50%;
+}
+
+#story-message {
+    background-color: #fff052;
+    color: #38200d;
+    border: 2px solid #d8a449;
+    border-radius: 15px;
+    padding: 10px 20px;
+    font-size: 1.5rem;
+    width: fit-content;
+    max-width: 80%;
+    position: absolute;
+    bottom: 20px;
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+    text-shadow: none;
+    display: none;
+}
+
+#collect-leash {
+    position: absolute;
+    width: 90px;
+    left: 65%;
+    bottom: 18%;
+    display: none;
+}
+
+#game #river-choice, #game #cave-choice {
+    position: absolute;
+    display: none;
+    right: 10px;
+    margin: 0;
+}
+
+#game #river-choice {
+    top: 30%;
+}
+
+#game #cave-choice {
+    top: 65%;
+}
+
+#collect-flashlight {
+    position: absolute;
+    width: 90px;
+    left: 65%;
+    bottom: 18%;
+    display: none;
+}
+
+#cavemen {
+    position: absolute;
+    width: 800px;
+    left: 0;
+    bottom: 19%;
+    display: none;
+}
+
+#collect-bottle {
+    position: absolute;
+    width: 90px;
+    left: 40%;
+    bottom: 20%;
+    display: none;
+    cursor: pointer;
+}
+
+#collect-can {
+    position: absolute;
+    width: 75px;
+    left: 70%;
+    bottom: 23%;
+    display: none;
+    cursor: pointer;
+}
